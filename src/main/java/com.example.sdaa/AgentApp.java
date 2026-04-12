@@ -1,18 +1,22 @@
 package com.example.sdaa;
 
-//import com.embabel.agent.EmbabelAgent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 /**
  * @author @Shagun-Rajput
  */
+@SpringBootApplication(
+        exclude = OpenAiAudioSpeechAutoConfiguration.class
+)
 public class AgentApp {
+    private static Logger logger = LoggerFactory.getLogger(AgentApp.class);
     public static void main(String[] args) {
-        System.out.println("Hello from Embabel Demo App!");
-        /*
-        // Initialize Embabel agent (if applicable)
-        EmbabelAgent agent = new EmbabelAgent();
-        agent.start();
+        SpringApplication.run(AgentApp.class, args);
+        logger.info("***** GenAI application started!!");
 
-        System.out.println("Embabel agent started successfully.");
-         */
     }
 }

@@ -1,13 +1,18 @@
-embabel:
-  models:
-    # name: model-id
-    default-llm: local-ollama  # change to "anthropic-claude-4-opus" or "openai-gpt-4o" etc.
-  modelProviders:
-    ollama:
-      url: http://localhost:11434
+server:
+  port: 8080
+  servlet:
+    context-path: /jagent
+spring:
+  application:
+    name: jagent
+  threads:
+    virtual:
+      enabled: true
+  ai:
     openai:
-      # If using OpenAI or OpenRouter, set baseUrl and key via env
-      baseUrl: https://api.openai.com/v1
-    anthropic:
-      # default provider configuration placeholder
-      baseUrl: https://api.anthropic.com
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+
