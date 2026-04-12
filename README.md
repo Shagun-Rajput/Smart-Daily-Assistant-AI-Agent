@@ -199,24 +199,16 @@ This project teaches:
 - ✅ Local-first AI for privacy and control
 - ✅ Roadmap to enterprise agentic systems
 
-## 📚 Roadmap Timeline
+## 📚 Roadmap 
 
 | Phase | Focus | Status | Timeline |
 |-------|-------|--------|----------|
-| Phase 1 | Generative AI | ✅ Done | Q1 2024 |
-| Phase 2 | Autonomous Agents | ✅ Done | Q2 2024 |
-| Phase 3 | Model Context Protocol | 🔄 In Progress | Q3 2024 |
-| Phase 4 | Multi-LLM Support | 📅 Planned | Q4 2024 |
-| Phase 5 | Enterprise Features | 📅 Planned | Q1 2025 |
+| Phase 1 | Generative AI | ✅ Done |  |
+| Phase 2 | Autonomous Agents | ✅ Done |  |
+| Phase 3 | Model Context Protocol | 🔄 In Progress |  |
+| Phase 4 | Multi-LLM Support | 📅 Planned |  |
+| Phase 5 | Enterprise Features | 📅 Planned |  |
 
-## 🤝 Contributing
-
-Contributions welcome! Areas to explore:
-- MCP server implementation
-- Real marketplace API integrations
-- Vector database RAG implementation
-- Additional LLM model support
-- Performance optimizations
 
 ---
 
