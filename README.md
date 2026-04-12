@@ -1,37 +1,43 @@
-# J-Agents: Local Generative AI Assistant
+# J-Agents: Autonomous AI Agent
 
 ## 🚀 Overview
 
-A Local Generative AI Assistant using **Spring AI, Spring Boot, Ollama, and the Phi-3 LLM**. This project exposes a REST API that enables real-time AI interactions while ensuring data privacy through locally hosted models.
+J-Agents is a production-ready **Autonomous AI Agent** built with **Spring AI, Spring Boot, Ollama, and Llama3**. This intelligent system can interpret user intent, autonomously invoke tools, search across platforms, compare results, and return clean, actionable recommendations—all powered by local LLM inference.
+
+### Smart Deal Finder Agent
+The core agent is a **Smart Deal Finder** that enables budget-aware product discovery across e-commerce platforms. Users provide shopping intent, and the agent autonomously handles budget parsing, multi-platform search, filtering, ranking, and clean link extraction.
 
 ## 🔹 Key Features
 
-- Integrated Spring AI with a locally hosted Phi-3 model via Ollama
-- Developed RESTful APIs for seamless AI interaction
-- Enabled secure, cost-effective, and offline GenAI capabilities
-- Designed a scalable, Java-based architecture for enterprise use cases
+- ✨ **Autonomous AI Agent** — Interprets intent and autonomously decides when to invoke tools
+- 🔍 **Smart Deal Finder** — Budget-aware product recommendations across multiple platforms
+- 🛠️ **Tool-Enabled** — Built-in tools for search, filtering, ranking, and comparison
+- 💰 **Budget Parsing** — Extracts budget and category intent from natural language
+- 📱 **Multi-Platform Search** — Simulates Amazon and Flipkart product discovery (extensible to real APIs)
+- ⚡ **Local LLM** — Powered by Llama3 via Ollama for privacy and offline capability
+- 🎯 **Clean Output** — Returns actionable product links without noise
+- 🚀 **Enterprise-Grade** — Pure Java architecture with Spring AI for production reliability
 
 ## 💡 Why Java?
 
-Java offers enterprise-grade scalability, robust security, and seamless integration with modern AI frameworks—making it ideal for building production-ready intelligent applications.
+Java provides enterprise-grade stability, strong typing, and easy integration with Spring AI, making it a great choice for building intelligent production systems.
 
 ## 🛠️ Tech Stack
 
-- **Java 21**
+- **Java 17**
 - **Spring Boot 3.3.2**
 - **Spring AI 1.0.0**
-- **Ollama**
-- **Phi-3 LLM**
+- **Ollama** (local LLM runtime)
+- **Llama3** (autonomous reasoning engine)
 - **Maven**
 - **REST APIs**
-- **cURL**
 
 ## 📋 Prerequisites
 
-- Java 21 or higher
+- Java 17 or higher
 - Maven 3.6+
 - Ollama installed and running locally
-- Phi-3 model pulled in Ollama (`ollama pull phi3`)
+- Llama3 model pulled in Ollama (`ollama pull llama3`)
 
 ## 🚀 Installation & Setup
 
@@ -46,10 +52,10 @@ Java offers enterprise-grade scalability, robust security, and seamless integrat
    mvn clean install
    ```
 
-3. **Ensure Ollama is running and Phi-3 model is available:**
+3. **Start Ollama and load Llama3:**
    ```bash
-   ollama serve  # Start Ollama server if not running
-   ollama pull phi3  # Pull the Phi-3 model
+   ollama serve
+   ollama pull llama3
    ```
 
 4. **Run the application:**
@@ -59,52 +65,159 @@ Java offers enterprise-grade scalability, robust security, and seamless integrat
 
 The application will start on `http://localhost:8080/jagent`.
 
-## 📖 Usage
+## 📖 API Usage
 
-### API Endpoint
+### 1) Standard Generative AI
+
+Use this endpoint for a single AI response.
 
 **POST** `/jagent/ask-ai`
 
-Send a JSON payload with your message to interact with the AI.
-
-#### Request Body
+#### Request
 ```json
 {
   "message": "Tell me about DBMS..."
 }
 ```
 
-#### Response
-```json
-A Database Management System (DBMS) is a software system that uses a standard method of cataloging, storing, retrieving, and processing data. It'tablets manage large amounts of information by using various database models to organize the data in ways that facilitate efficient access, manipulation, updating, and administration. Here are some key points about DBMS:
-
-1. Purpose - The main purpose of a DBMS is to provide users with an interface for managing databases while ensuring security and integrity checks on the stored information through validation rules called constraints. 
-2. Types - There are several types of DBMS, including relational (RDBMS), NoSQL or non-relational, object-oriented, hierarchical, network, columnar storage, graph database management systems among others. Each type has unique characteristics and is suitable for different use cases based on data size, relationships between the information, processing requirements etc.
-3. Features - A typical DBMS comes with features like backup and recovery options to restore lost or damaged information, concurrent access control mechanisms that allow multiple users simultaneous interactions while maintaining consistency of shared resources (i.e., locking mechanism), replication for distributing data across different databases in various locations for redundancy purposes as well as load balancing among servers when there are high volumes of requests to the database server, and indexing techniques used with relational DBMSs that help speed up search operations on large datasets; etc.
-4. Popular systems - Some popular commercially available standalone or open-source DBMS software includes Oracle Database (proprietary), Microsoft SQL Server(proprietary) MySQL/MariaDB, PostgreSQL and MongoDB among others each with their unique features that cater to different needs for data storage management tasks;
-5. Open source - Many free and proprietary systems are available as open-source software like SQLite (embedded database), MariaDB which is a fork of MySQL or Couchbase(N1) etc.; 6. Security measures employed by DBMSs include encryption techniques to protect sensitive information, access control mechanisms such as user authentication using usernames and passwords with varying levels of privileges assigned based on the nature/purpose (i.e., read-only vs admin rights), auditing functionalities that track every transaction made within a database for accountability purposes;
-7. Implementation - DBMSs can be implemented through various programming languages such as Java, C++, Python etc.; they may run under different operating systems like Windows Server or Linux and on hardware of varying power levels (i.e., from high-end servers to low-powered laptops). Some popular open source implementations include PostgreSQL, MySQL/MariaDB which are written in C++ while Oracle Database is developed using Java;
-8. Relational Model - In a relational DBMSs data can be represented as tables with rows and columns where each row represents an individual record (i.e., entity) within the database subject to constraints enforced through foreign keys or other methods of validation that maintain referential integrity between related entities in different tables;
-9. ACID Principles - A set of principles called "ACID" stand for Atomicity, Consistency, Isolation and Durability which are used by DBMSs as a foundation to ensure data reliability when executing concurrent transactions on the same dataset while maintaining transactional integrity (i.e., all changes made within an atomic block will either succeed or fail together).
-10. Data warehousing - Some specialized systems known as "Data Warehouses" are designed specifically for handling large volumes of unstructured data from multiple sources which require complex processes to analyze and extract insights using ETL (Extract, Transform & Load) operations; 
-```
-
-#### Example cURL Command
+#### Example cURL
 ```bash
 curl --location 'http://localhost:8080/jagent/ask-ai' \
---header 'Content-Type: application/json' \
---data '{"message":"Tell me about DBMS..."}'
+  --header 'Content-Type: application/json' \
+  --data '{"message":"Tell me about DBMS..."}'
 ```
 
-## 🌟 Future Enhancements
+### 2) Autonomous Smart Deal Finder Agent
 
-What's Ahead :
+The intelligent agent endpoint that autonomously processes shopping requests, invokes tools, and returns curated recommendations.
 
-- 🔸 **Model Context Protocol (MCP)** using Java
-- 🔸 **AI Agents** for autonomous task execution
-- 🔸 **Retrieval-Augmented Generation (RAG)**
-- 🔸 **Integration** with multiple LLMs and vector databases
+**POST** `/jagent/agent`
 
+#### How it works
+1. User provides shopping intent (e.g., budget + product category)
+2. Agent parses the natural language query
+3. Agent autonomously invokes search tools for multiple platforms
+4. Merges, filters, ranks, and formats results
+5. Returns clean, actionable links to the best deals
 
+#### Request
+```json
+{
+  "sessionId": "user123",
+  "message": "Suggest best laptop under ₹60,000 from Flipkart & Amazon"
+}
+```
+
+#### Example cURL
+```bash
+curl --location 'http://localhost:8080/jagent/agent' \
+  --header 'Content-Type: application/json' \
+  --data '{"sessionId":"user123", "message":"Suggest best laptop under ₹60,000 from Flipkart & Amazon"}'
+```
+
+#### Example Response
+```json
+{
+  "response": "Top 3 laptop deals under ₹60000:\n\n1. ASUS Vivobook Go 14\nhttps://amazon.in/asus-vivobook-go-14\n\n2. Lenovo IdeaPad Slim 3\nhttps://flipkart.com/lenovo-ideapad-slim-3\n\n3. Acer Aspire 5\nhttps://amazon.in/acer-aspire-5",
+  "sessionId": "user123"
+}
+```
+
+### Agent Architecture
+
+**Intent Parsing** → **Tool Invocation** → **Result Merging** → **Filtering** → **Ranking** → **Clean Output**
+
+- Autonomous reasoning powered by Llama3
+- Built-in tools: `searchAmazon()`, `searchFlipkart()`, `filterByBudget()`, `compareProducts()`
+- In-memory session context per `sessionId`
+- Fast execution using local LLM inference
+
+## 🤖 GenAI vs Autonomous Agent
+
+| Feature | GenAI (`/ask-ai`) | Autonomous Agent (`/agent`) |
+|---------|-------------------|------------------------------|
+| Behavior | One-shot response to prompt | Multi-step autonomous reasoning |
+| Tools | None | Automatic tool invocation |
+| Decision Making | Responds to query | Decides which tools to use |
+| Output | Raw LLM response | Structured, curated results |
+| Use Case | General questions | Goal-oriented tasks |
+| Powered By | Llama3 | Llama3 with autonomous reasoning |
+
+## 🌟 What's Ahead: Evolution of J-Agents
+
+J-Agents represents a progressive journey through the AI landscape:
+
+### Phase 1: Generative AI (Current) ✅
+- Standard prompt-response GenAI via `/ask-ai`
+- Foundation for all downstream capabilities
+- Powered by Llama3
+
+### Phase 2: Autonomous AI Agents (Current) ✅
+- Multi-step reasoning with tool invocation
+- Smart Deal Finder agent demonstrating real-world use case
+- Session-aware stateful interactions
+- Budget parsing and intent understanding
+
+### Phase 3: Model Context Protocol (MCP) 🚀
+- Standardized tool definition framework
+- Cross-platform tool interoperability
+- Industry-standard agent communication
+- Seamless integration with other AI systems
+
+### Phase 4: Multi-LLM & Advanced Reasoning 🚀
+- Support for GPT-4, Claude, Mistral, and other open models
+- Model selection based on task complexity
+- Ensemble reasoning for improved accuracy
+- Llama3 → Llama2 → Mistral switching capabilities
+- Cost and performance optimization
+
+### Phase 5: Enterprise Features 🚀
+- Retrieval-Augmented Generation (RAG) for product knowledge bases
+- Real Amazon & Flipkart API integrations
+- Persistent agent memory and learning
+- Multi-platform agent orchestration
+- Advanced agentic capabilities (research, negotiation, follow-up refinement)
+
+## 💭 About This Project
+
+**J-Agents** is built for developers and teams exploring the cutting edge of AI:
+
+- **GenAI Foundation**: Start with basic LLM chat endpoints
+- **Agent Reasoning**: Learn autonomous decision-making and tool orchestration
+- **Enterprise Ready**: Understand production-grade Spring AI architecture
+- **Future Proof**: Design for MCP compliance and multi-LLM flexibility
+
+### Key Learning Outcomes
+
+This project teaches:
+- ✅ Spring AI integration with local LLMs (Ollama + Llama3)
+- ✅ Autonomous agent patterns with tool invocation
+- ✅ Natural language intent parsing and extraction
+- ✅ Multi-source data aggregation and ranking
+- ✅ Session-based stateful AI interactions
+- ✅ Clean API design for AI backends
+- ✅ Local-first AI for privacy and control
+- ✅ Roadmap to enterprise agentic systems
+
+## 📚 Roadmap Timeline
+
+| Phase | Focus | Status | Timeline |
+|-------|-------|--------|----------|
+| Phase 1 | Generative AI | ✅ Done | Q1 2024 |
+| Phase 2 | Autonomous Agents | ✅ Done | Q2 2024 |
+| Phase 3 | Model Context Protocol | 🔄 In Progress | Q3 2024 |
+| Phase 4 | Multi-LLM Support | 📅 Planned | Q4 2024 |
+| Phase 5 | Enterprise Features | 📅 Planned | Q1 2025 |
+
+## 🤝 Contributing
+
+Contributions welcome! Areas to explore:
+- MCP server implementation
+- Real marketplace API integrations
+- Vector database RAG implementation
+- Additional LLM model support
+- Performance optimizations
 
 ---
+
+**J-Agents: From GenAI to Agentic AI** 🚀
