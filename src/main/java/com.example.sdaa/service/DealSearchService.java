@@ -1,6 +1,7 @@
 package com.example.sdaa.service;
 
 import com.example.sdaa.record.Product;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -10,32 +11,41 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 /**
- * In-memory deal search tool service for the Smart Deal Finder agent.
+ * External tools for the Smart Deal Finder AI Agent.
+ * These methods are invoked autonomously by the LLM.
  */
 @Service
 public class DealSearchService {
 
-    public List<Product> searchAmazon(String query) {
-        return sampleProducts("Amazon", query);
+    @Tool(description = "Search for products on Amazon based on a category such as laptop, mobile, or headphone")
+    public List<Product> searchAmazon(String category) {
+        return sampleProducts("Amazon", category);
     }
 
-    public List<Product> searchFlipkart(String query) {
-        return sampleProducts("Flipkart", query);
+    @Tool(description = "Search for products on Flipkart based on a category such as laptop, mobile, or headphone")
+    public List<Product> searchFlipkart(String category) {
+        return sampleProducts("Flipkart", category);
     }
 
+    @Tool(description = "Filter products within the specified budget")
     public List<Product> filterByBudget(List<Product> products, int budget) {
         return products.stream()
                 .filter(product -> product.price() <= budget)
                 .collect(Collectors.toList());
     }
 
+    @Tool(description = "Compare products based on rating and price to determine the best deals")
     public List<Product> compareProducts(List<Product> products) {
         return products.stream()
-                .sorted(Comparator.comparingDouble(Product::rating).reversed()
+                .sorted(Comparator
+                        .comparingDouble(Product::rating).reversed()
                         .thenComparingInt(Product::price))
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Sample in-memory dataset. Replace with real APIs or scrapers.
+     */
     private List<Product> sampleProducts(String platform, String query) {
         List<Product> products = new ArrayList<>();
         String lowerQuery = query.toLowerCase(Locale.ROOT);
@@ -60,7 +70,7 @@ public class DealSearchService {
             products.add(new Product(
                     "Acer Aspire 5",
                     59999,
-                    4.1,
+                    4.4,
                     platform,
                     platformUrl(platform, "acer-aspire-5"),
                     "Intel Core i5, 8GB RAM, 512GB SSD"
@@ -72,6 +82,32 @@ public class DealSearchService {
                     platform,
                     platformUrl(platform, "hp-15s"),
                     "Intel Core i3, 8GB RAM, 512GB SSD"
+            ));
+        } else if (lowerQuery.contains("mobile")) {
+            products.add(new Product(
+                    "iQOO Z6 5G",
+                    15999,
+                    4.3,
+                    platform,
+                    platformUrl(platform, "iqoo-z6-5g"),
+                    "6GB RAM, Snapdragon Processor"
+            ));
+            products.add(new Product(
+                    "Samsung Galaxy M34",
+                    17999,
+                    4.4,
+                    platform,
+                    platformUrl(platform, "samsung-galaxy-m34"),
+                    "6000mAh Battery, AMOLED Display"
+            ));
+        } else if (lowerQuery.contains("headphone")) {
+            products.add(new Product(
+                    "Sony WH-CH520",
+                    4499,
+                    4.5,
+                    platform,
+                    platformUrl(platform, "sony-wh-ch520"),
+                    "Wireless Bluetooth Headphones"
             ));
         } else {
             products.add(new Product(
@@ -89,8 +125,8 @@ public class DealSearchService {
 
     private String platformUrl(String platform, String slug) {
         return switch (platform.toLowerCase(Locale.ROOT)) {
-            case "amazon" -> "https://amazon.in/" + slug;
-            case "flipkart" -> "https://flipkart.com/" + slug;
+            case "amazon" -> "https://www.amazon.in/" + slug;
+            case "flipkart" -> "https://www.flipkart.com/" + slug;
             default -> "https://example.com/" + slug;
         };
     }
